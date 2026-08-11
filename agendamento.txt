@@ -1,0 +1,19 @@
+Agendamento do robô (cron - Termux)
+
+Comando usado para editar a agenda:
+crontab -e
+
+Linha configurada:
+0 8 * * * cd /data/data/com.termux/files/home/robo-relatorio && python robo_relatorio.py
+
+O que isso significa:
+- 0 8 = todo dia às 8:00 da manhã
+- * * * = todo dia do mês, todo mês, todo dia da semana
+- O comando entra na pasta do projeto e roda o robô
+
+Observação: no Termux, o cron só funciona enquanto o app estiver aberto
+(ou rodando em segundo plano). Para rodar de forma confiável na empresa
+(Windows), o equivalente seria o Agendador de Tarefas do Windows.
+
+Para religar o cron manualmente após fechar o Termux:
+crond
